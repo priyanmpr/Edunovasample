@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduNova Services | Educational Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EduNova Services provides complete solutions for educational institutions." />
+
+  <!-- Condensed display font for big headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f2f3f5;
+      --panel: #f7f7f7;
+      --dark: #26282c;
+      --muted: #80838a;
+      --accent: #ffb15c;
+      --accent-green: #00c58a;
+      --border: #e2e3e6;
+      --radius-lg: 18px;
+      --shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.08);
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .container {
+      width: min(1200px, 100% - 3rem);
+      margin: 0 auto;
+    }
+
+    /* Floating top-right icons (mail + menu) */
+
+    .floating-controls {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      z-index: 50;
+    }
+
+    .floating-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: #1f2024;
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .floating-btn span {
+      font-size: 1.2rem;
+    }
+
+    /* Logo (fixed left) */
+
+    .logo-fixed {
+      position: fixed;
+      top: 1.2rem;
+      left: 1.2rem;
+      z-index: 40;
+    }
+
+    .logo-box {
+      padding: 0.8rem 1rem;
+      background: #1f2024;
+      color: #f9fafb;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .logo-text {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+    }
+
+    .hero-left {
+      background: #ececec;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-left: 7rem;
+      padding-right: 3rem;
+      padding-top: 5rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .hero-color-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 40%;
+      height: 130px;
+      background: var(--accent);
+      border-bottom-right-radius: 40px;
+    }
+
+    .hero-title {
+      font-family: "Bebas Neue", system-ui;
+      font-size: clamp(3.3rem, 6vw, 4.8rem);
+      letter-spacing: 0.08em;
+      line-height: 0.85;
+      text-transform: uppercase;
+      color: #2d3035;
+      margin-top: 4rem;
+    }
+
+    .hero-subtext {
+      margin-top: 1.6rem;
+      max-width: 420px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .hero-cta-row {
+      margin-top: 1.7rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: #013528;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    .hero-link {
+      font-size: 0.85rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #111827;
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+
+    .hero-socials {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .hero-socials a {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-right {
+      background: #111;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.92);
+    }
+
+    /* ABOUT */
+
+    .section-inner {
+      width: min(1100px, 100% - 3rem);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-heading {
+      font-family: "Bebas Neue", system-ui;
+      font-size: 2.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .about-heading span {
+      color: var(--accent);
+    }
+
+    .about-text {
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .about-stat {
+      margin-top: 2rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .about-stat-number {
+      font-family: "Bebas Neue", system-ui;
+      font-size: 3rem;
+      letter-spacing: 0.1em;
+    }
+
+    .about-stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.18em;
+    }
+
+    .about-image-card {
+      background: var(--panel);
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* GALLERY / PORTFOLIO */
+
+    .gallery-heading {
+      font-family: "Bebas Neue";
+      font-size: 2.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    .gallery-heading span {
+      color: var(--accent-green);
+    }
+
+    .gallery-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .gallery-view-link {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr;
+      gap: 1rem;
+    }
+
+    .gallery-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .gallery-main img,
+    .gallery-side img {
+      border-radius: 12px;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-main-large {
+      height: 280px;
+      background: #ccc;
+    }
+
+    .gallery-main-small {
+      height: 200px;
+      background: #ddd;
+    }
+
+    .gallery-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonials {
+      text-align: center;
+    }
+
+    .testimonial-heading {
+      font-family: "Bebas Neue";
+      font-size: 2.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .testimonial-heading span {
+      color: var(--accent-green);
+    }
+
+    .testimonial-sub {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .testimonial-slider {
+      margin-top: 2.2rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .testimonial-item {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .testimonial-item.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .testimonial-quote {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    .testimonial-name {
+      margin-top: 1.4rem;
+      font-weight: 600;
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .testimonial-controls {
+      margin-top: 1.6rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .testimonial-arrows {
+      position: absolute;
+      inset: 50% auto auto 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .arrow-btn {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* CTA SECTION */
+
+    .cta {
+      background: #e3e4e7;
+      padding: 4rem 0 3rem;
+    }
+
+    .cta-inner {
+      width: min(900px, 100% - 3rem);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: "Bebas Neue";
+      font-size: 3rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta-sub {
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .cta-actions {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.4rem;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-btn {
+      padding: 0.7rem 1.5rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-green);
+      color: #013528;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .cta-line-text {
+      font-size: 0.85rem;
+      padding: 0 1.2rem;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 2.5rem 0 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f5f5f5;
+    }
+
+    .footer-top {
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 1.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+    }
+
+    .footer-nav a {
+      color: var(--muted);
+    }
+
+    .footer-bottom {
+      margin-top: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Simple cookie bar (like reference) */
+
+    .cookie-bar {
+      position: fixed;
+      left: 1.2rem;
+      bottom: 1.2rem;
+      background: #111827;
+      color: #f9fafb;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      max-width: 280px;
+      z-index: 60;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .cookie-bar button {
+      margin-top: 0.7rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-green);
+      color: #052e16;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1024px) {
+      .hero-left {
+        padding-left: 5.5rem;
+        padding-right: 2rem;
+      }
+      .hero-color-band {
+        right: 45%;
+      }
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-left {
+        padding: 5rem 2.2rem 2.5rem;
+      }
+      .hero-color-band {
+        right: 0;
+        height: 100px;
+      }
+      .hero-title {
+        margin-top: 3rem;
+      }
+      .hero-right {
+        height: 50vh;
+      }
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .logo-fixed { display: none; }
+      .floating-controls { top: 0.8rem; right: 0.8rem; }
+
+      .section-inner,
+      .container {
+        width: min(100% - 2rem, 700px);
+      }
+      section {
+        padding: 3.2rem 0;
+      }
+      .testimonials {
+        padding-bottom: 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating logo & controls -->
+  <div class="logo-fixed">
+    <div class="logo-box">
+      <div class="logo-icon">E</div>
+      <div class="logo-text">EDUNOVA</div>
+    </div>
+  </div>
+
+  <div class="floating-controls">
+    <button class="floating-btn" title="Email">
+      <span>✉</span>
+    </button>
+    <button class="floating-btn" title="Menu">
+      <span>≡</span>
+    </button>
+  </div>
+
+  <!-- Cookie bar -->
+  <div class="cookie-bar" id="cookieBar">
+    This website uses cookies to ensure you get the best experience.
+    <br />
+    <button onclick="hideCookieBar()">Got it!</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="hero-color-band"></div>
+
+      <div>
+        <h1 class="hero-title">
+          EDUNOVA<br />
+          EDUCATION<br />
+          SERVICES
+        </h1>
+        <p class="hero-subtext">
+          Welcome to EduNova Educational Services, your one-stop solution for the
+          evolving needs of schools and educational institutions.
+        </p>
+
+        <div class="hero-cta-row">
+          <button class="btn-primary">Discover our services</button>
+          <a href="#contact" class="hero-link">Talk to our team →</a>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <span>Over a decade of experience in school consulting and training.</span>
+        <div class="hero-socials">
+          <a href="#">in</a>
+          <a href="#">fb</a>
+          <a href="#">yt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Replace src with your hero image -->
+      <img src="https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=1200"
+           alt="Training session" class="hero-image" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner about-grid">
+      <div>
+        <div class="section-label">ABOUT US</div>
+        <h2 class="about-heading">
+          AT, EDUNOVA <span>EDUCATIONAL</span> SERVICES
+        </h2>
+        <p class="about-text">
+          We specialise in comprehensive solutions for educational institutions.
+          Our expertise spans school setup, guidance and counselling, studio
+          services, event management, human resource support, content creation
+          and digital presence.
+        </p>
+        <p class="about-text">
+          Our team of experienced educators and consultants works closely with
+          your management and staff to design systems that are practical, simple
+          and sustainable – not just impressive on paper.
+        </p>
+
+        <div class="about-stat">
+          <div>
+            <div class="about-stat-number">50+</div>
+            <div class="about-stat-label">Completed projects</div>
+          </div>
+          <p class="about-text" style="max-width: 260px;">
+            From independent schools to multi-campus groups across different
+            boards and regions.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-image-card">
+        <img
+          src="https://images.pexels.com/photos/1181395/pexels-photo-1181395.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          alt="Facilitator speaking to teachers" />
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY / PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-inner">
+      <div class="gallery-top-row">
+        <h2 class="gallery-heading">
+          DESIGNING A <span>BETTER</span> WORLD TODAY
+        </h2>
+        <div class="gallery-view-link">VIEW ALL →</div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-main">
+          <div class="gallery-main-large">
+            <img src="https://images.pexels.com/photos/1181375/pexels-photo-1181375.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                 alt="Workshop main" />
+          </div>
+          <div class="gallery-main-small">
+            <img src="https://images.pexels.com/photos/1720186/pexels-photo-1720186.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                 alt="Workshop group" />
+          </div>
+        </div>
+        <div class="gallery-side">
+          <div>
+            <img src="https://images.pexels.com/photos/733500/pexels-photo-733500.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                 alt="Session 1" />
+          </div>
+          <div>
+            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                 alt="Session 2" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reviews">
+    <div class="section-inner testimonials">
+      <div class="section-label">REVIEWS</div>
+      <h2 class="testimonial-heading">
+        CLIENT VOICES: HEAR WHAT <span>THEY SAY!</span>
+      </h2>
+      <p class="testimonial-sub">
+        We’ve been privileged to work with passionate leaders and educators.
+      </p>
+
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-arrows">
+          <button class="arrow-btn" onclick="changeTestimonial(-1)">❮</button>
+          <button class="arrow-btn" onclick="changeTestimonial(1)">❯</button>
+        </div>
+
+        <div class="testimonial-item active">
+          <div class="testimonial-name">Mrs. Priya</div>
+          <div class="testimonial-role">Principal, CBSE School</div>
+          <p class="testimonial-quote">
+            “EduNova brought structure and clarity to our academic planning and
+            teacher development. Their team was with us throughout the year,
+            not just for a one-time workshop.”
+          </p>
+        </div>
+
+        <div class="testimonial-item">
+          <div class="testimonial-name">Mr. Sandeep</div>
+          <div class="testimonial-role">Managing Trustee</div>
+          <p class="testimonial-quote">
+            “From setting up our new campus to recruiting the right leadership,
+            the process was transparent and collaborative. We always knew what
+            the next step was.”
+          </p>
+        </div>
+
+        <div class="testimonial-item">
+          <div class="testimonial-name">Ms. Anusha</div>
+          <div class="testimonial-role">Academic Coordinator</div>
+          <p class="testimonial-quote">
+            “The training sessions were practical and rooted in real classroom
+            situations. Teachers came back with clear strategies they could use
+            immediately.”
+          </p>
+        </div>
+
+        <div class="testimonial-controls">
+          <button class="dot active" onclick="goToTestimonial(0)"></button>
+          <button class="dot" onclick="goToTestimonial(1)"></button>
+          <button class="dot" onclick="goToTestimonial(2)"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-inner">
+      <div class="section-label">THE MOST COMMITTED TEAM</div>
+      <h2 class="cta-title">LET’S MAKE AN IMPACT TOGETHER.</h2>
+      <p class="cta-sub">
+        Over a decade of experience – we’ll ensure you get honest feedback,
+        clear plans and practical support.
+      </p>
+
+      <div class="cta-actions">
+        <span class="cta-line-text">
+          We accept your requests 24/7. Write to us whenever it’s convenient.
+        </span>
+        <button class="cta-btn" onclick="scrollToContact()">GET IN TOUCH</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <h2 class="gallery-heading" style="font-size:2.2rem; text-align:left;">
+        LET’S TALK
+      </h2>
+
+      <div class="footer-top">
+        <div>
+          <div class="contact-title">Reach us</div>
+          <p>
+            EduNova Educational Services<br />
+            Main Road, Your City – 000000<br />
+            India
+          </p>
+          <p style="margin-top:0.6rem;">
+            Email: hello@edunova.in<br />
+            Phone / WhatsApp: +91-98765-43210
+          </p>
+        </div>
+
+        <div>
+          <div class="contact-title">Quick links</div>
+          <div class="footer-nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Careers</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>©2025. All rights reserved.</span>
+        <span>Design & maintained as sample by Your Name.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cookie bar
+    function hideCookieBar() {
+      const bar = document.getElementById("cookieBar");
+      bar.style.display = "none";
+    }
+
+    function scrollToContact() {
+      const el = document.getElementById("contact");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Simple testimonial slider
+    let currentTestimonial = 0;
+
+    function showTestimonial(index) {
+      const items = document.querySelectorAll(".testimonial-item");
+      const dots = document.querySelectorAll(".dot");
+      if (!items.length) return;
+
+      currentTestimonial =
+        (index + items.length) % items.length;
+
+      items.forEach((item, i) => {
+        item.classList.toggle("active", i === currentTestimonial);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentTestimonial);
+      });
+    }
+
+    function changeTestimonial(delta) {
+      showTestimonial(currentTestimonial + delta);
+    }
+
+    function goToTestimonial(index) {
+      showTestimonial(index);
+    }
+  </script>
+</body>
+</html>
